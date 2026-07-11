@@ -20,12 +20,18 @@ import { Planning } from './pages/planning/planning';
 import { Reports } from './pages/reports/reports';
 
 function App() {
-  const [isOpen, setIsOpen]           = useState(false);
+
+  const [isOpen, setIsOpen] = useState(false);
   const [openProfile, setOpenProfile] = useState(false);
 
-  const closeSidebar = () => { setIsOpen(false); setOpenProfile(false); };
+  const closeSidebar = () => {
+     setIsOpen(false); 
+     setOpenProfile(false); 
+  };
 
   const layoutProps = { isOpen, setIsOpen, openProfile, setOpenProfile, closeSidebar };
+
+
 
   return (
     <Routes>

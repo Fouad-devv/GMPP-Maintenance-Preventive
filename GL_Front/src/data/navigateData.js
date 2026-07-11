@@ -1,6 +1,7 @@
-import {
-  FiGrid, FiCpu, FiClipboard, FiTool, FiCalendar, FiBarChart2, FiUsers,
-} from "react-icons/fi";
+
+import {FiGrid, FiCpu, FiClipboard, FiTool, FiCalendar, FiBarChart2, FiUsers,} from "react-icons/fi";
+
+
 
 export const NAV_SECTIONS = [
   {
@@ -31,6 +32,9 @@ export const NAV_SECTIONS = [
     ],
   },
 ];
+
+
+
 
 export const ROLE_STYLES = {
   "admin":                      { badge: "bg-blue-500/20 text-blue-300",    dot: "bg-blue-400"   },

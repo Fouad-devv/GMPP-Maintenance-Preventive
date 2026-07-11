@@ -21,20 +21,25 @@ public class Intervention {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Link to Machine
+    // Link to Machine (owner of relation)
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "machine_id", nullable = false)
     private Machine machine;
+
 
     // Link to User (Technician)
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "technician_id")
     private User technician;
 
+
     // Link to MaintenancePoint
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "maintenance_point_id")
     private MaintenancePoint maintenancePoint;
+
+
+    //__________________________________________________________________________
 
     private LocalDate plannedDate;
     private LocalTime plannedTime;

@@ -2,11 +2,14 @@ import { useEffect } from "react";
 import axios from "axios";
 import { useKeycloak } from "@react-keycloak/web";
 
+
 const axiosPrivate = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:5000',
 });
 
+
 const useAxiosPrivate = () => {
+
   const { keycloak } = useKeycloak();
 
   useEffect(() => {
@@ -23,13 +26,14 @@ const useAxiosPrivate = () => {
       }
 
       return config;
-      }
-    );
+      
+    });
 
     return () => { axiosPrivate.interceptors.request.eject(requestIntercept); };
   }, [keycloak]);
 
   return axiosPrivate;
+
 };
 
 

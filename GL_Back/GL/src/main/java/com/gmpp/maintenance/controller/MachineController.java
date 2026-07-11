@@ -24,13 +24,18 @@ import java.util.List;
 @Tag(name = "Machines", description = "Gestion des machines industrielles")
 public class MachineController {
 
+    // DI
     private final MachineService machineService;
+
+    //_____________________________________________________________________________
 
     @Operation(summary = "Lister toutes les machines")
     @GetMapping
     public ResponseEntity<List<MachineDTO>> getAllMachines() {
         return ResponseEntity.ok(machineService.getAllMachines());
     }
+
+
 
     @Operation(summary = "Récupérer une machine par ID")
     @ApiResponses({
@@ -39,16 +44,23 @@ public class MachineController {
     })
     @GetMapping("/{id}")
     public ResponseEntity<MachineDTO> getMachineById(
-            @Parameter(description = "ID de la machine") @PathVariable Long id) {
+            @Parameter(description = "ID de la machine")
+            @PathVariable Long id) {
         return ResponseEntity.ok(machineService.getMachineById(id));
     }
+
+
 
     @Operation(summary = "Créer une machine")
     @ApiResponse(responseCode = "201", description = "Machine créée")
     @PostMapping
-    public ResponseEntity<MachineDTO> createMachine(@RequestBody MachineDTO dto) {
+    public ResponseEntity<MachineDTO> createMachine(
+            @RequestBody MachineDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(machineService.createMachine(dto));
     }
+
+
+
 
     @Operation(summary = "Mettre à jour une machine")
     @ApiResponses({
@@ -57,10 +69,14 @@ public class MachineController {
     })
     @PutMapping("/{id}")
     public ResponseEntity<MachineDTO> updateMachine(
-            @Parameter(description = "ID de la machine") @PathVariable Long id,
+            @Parameter(description = "ID de la machine")
+            @PathVariable Long id,
             @RequestBody MachineDTO dto) {
         return ResponseEntity.ok(machineService.updateMachine(id, dto));
     }
+
+
+
 
     @Operation(summary = "Supprimer une machine")
     @ApiResponses({
@@ -69,10 +85,15 @@ public class MachineController {
     })
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteMachine(
-            @Parameter(description = "ID de la machine") @PathVariable Long id) {
+            @Parameter(description = "ID de la machine")
+            @PathVariable Long id) {
         machineService.deleteMachine(id);
         return ResponseEntity.noContent().build();
     }
+
+
+
+
 
     @Operation(summary = "Filtrer les machines par statut")
     @GetMapping("/status/{status}")
@@ -82,24 +103,44 @@ public class MachineController {
         return ResponseEntity.ok(machineService.getMachinesByStatus(status));
     }
 
+
+
+
     @Operation(summary = "Filtrer les machines par type")
     @GetMapping("/type/{type}")
     public ResponseEntity<List<MachineDTO>> getMachinesByType(
-            @Parameter(description = "Type de machine") @PathVariable MachineType type) {
+            @Parameter(description = "Type de machine")
+            @PathVariable MachineType type) {
         return ResponseEntity.ok(machineService.getMachinesByType(type));
     }
+
+
+
 
     @Operation(summary = "Rechercher des machines par mot-clé")
     @GetMapping("/search")
     public ResponseEntity<List<MachineDTO>> searchMachines(
-            @Parameter(description = "Terme de recherche") @RequestParam("q") String search) {
+            @Parameter(description = "Terme de recherche")
+            @RequestParam("q") String search) {
         return ResponseEntity.ok(machineService.searchMachines(search));
     }
+
+
+
 
     @Operation(summary = "Compter les machines par statut")
     @GetMapping("/count/status/{status}")
     public ResponseEntity<Long> countMachinesByStatus(
-            @Parameter(description = "Statut de la machine") @PathVariable MachineStatus status) {
+            @Parameter(description = "Statut de la machine")
+            @PathVariable MachineStatus status) {
         return ResponseEntity.ok(machineService.countMachinesByStatus(status));
     }
+
+
+    //____________________________________________________________________________________
+
+
+
+
+
 }

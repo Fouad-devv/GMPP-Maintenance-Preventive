@@ -27,8 +27,8 @@ public class OpenApiConfig {
                                 Obtenez un token via `POST /realms/JL_Project/protocol/openid-connect/token`
                                 sur le serveur Keycloak, puis collez-le dans le bouton **Authorize** ci-dessus.
                                 """)
-                        .contact(new Contact()
-                                .name("GL Project Team")))
+                        .contact(new Contact().name("GL Project Team")))
+
                 .addSecurityItem(new SecurityRequirement().addList(BEARER_SCHEME))
                 .components(new Components()
                         .addSecuritySchemes(BEARER_SCHEME, new SecurityScheme()

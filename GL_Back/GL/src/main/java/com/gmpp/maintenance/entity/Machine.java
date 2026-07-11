@@ -12,7 +12,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "machines")
-@Data
+@Data  //  @Data =  @getter + @Setter + @ToString + @EqualsAndHachCode + @RequiredArgsConstructor
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
@@ -25,31 +25,40 @@ public class Machine {
     @Column(nullable = false)
     private String name;
 
-    @Enumerated(EnumType.STRING)
-    private MachineType type;
-
     private String brand;
     private String model;
     private String serialNumber;
     private Integer yearManufactured;
     private LocalDate dateCommissioned;
     private String location;
+    private Double operatingHours;
+
+
+    @Enumerated(EnumType.STRING)
+    private MachineType type;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private MachineStatus status;
 
-    private Double operatingHours;
+
+
+    //______________________________________ Relations __________________________________________
 
     @OneToMany(mappedBy = "machine", cascade = CascadeType.ALL, orphanRemoval = true)
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
     private List<Intervention> interventions = new ArrayList<>();
 
+
+
     @OneToMany(mappedBy = "machine", cascade = CascadeType.ALL, orphanRemoval = true)
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
     private List<MaintenancePoint> maintenancePoints = new ArrayList<>();
+
+
+    //______________________________________ Time ______________________________________________
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -57,6 +66,7 @@ public class Machine {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
+    // change values on creating or updating
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();
@@ -67,6 +77,10 @@ public class Machine {
     protected void onUpdate() {
         updatedAt = LocalDateTime.now();
     }
+
+
+
+    //______________________________________ Helper Methods _______________________________________________
 
     public void addIntervention(Intervention intervention) {
         interventions.add(intervention);

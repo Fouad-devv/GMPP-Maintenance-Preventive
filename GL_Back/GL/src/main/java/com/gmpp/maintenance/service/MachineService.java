@@ -16,7 +16,8 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class MachineService {
 
-    private final MachineRepository machineRepository;
+    private final MachineRepository machineRepository;   // we used : @RequiredArgsConstructor , so the DI auto created
+
 
     // ===== Non-paginated get all =====
     public List<MachineDTO> getAllMachines() {
@@ -25,11 +26,15 @@ public class MachineService {
                 .collect(Collectors.toList());
     }
 
+
+
     public List<MachineDTO> getMachinesByStatus(MachineStatus status) {
         return machineRepository.findByStatusOrderByNameAsc(status).stream()
                 .map(this::convertToDTO)
                 .collect(Collectors.toList());
     }
+
+
 
     public List<MachineDTO> getMachinesByType(MachineType type) {
         return machineRepository.findByType(type).stream()
@@ -37,17 +42,23 @@ public class MachineService {
                 .collect(Collectors.toList());
     }
 
+
+
     public List<MachineDTO> searchMachines(String search) {
         return machineRepository.findByNameContainingIgnoreCase(search).stream()
                 .map(this::convertToDTO)
                 .collect(Collectors.toList());
     }
 
+
+
     public MachineDTO getMachineById(Long id) {
-        Machine machine = machineRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Machine not found"));
+        Machine machine = machineRepository.findById(id).orElseThrow(() -> new RuntimeException("Machine not found"));
         return convertToDTO(machine);
     }
+
+
+
 
     public MachineDTO createMachine(MachineDTO dto) {
         Machine machine = convertToEntity(dto);
@@ -57,9 +68,11 @@ public class MachineService {
         return convertToDTO(saved);
     }
 
+
+
+
     public MachineDTO updateMachine(Long id, MachineDTO dto) {
-        Machine machine = machineRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Machine not found"));
+        Machine machine = machineRepository.findById(id).orElseThrow(() -> new RuntimeException("Machine not found"));
 
         machine.setName(dto.getName());
         machine.setType(dto.getType());
@@ -77,16 +90,32 @@ public class MachineService {
         return convertToDTO(updated);
     }
 
+
+
+
     public void deleteMachine(Long id) {
+        // if machine not found
         if (!machineRepository.existsById(id)) {
             throw new RuntimeException("Machine not found");
         }
+        // if machine found
         machineRepository.deleteById(id);
     }
+
+
 
     public Long countMachinesByStatus(MachineStatus status) {
         return machineRepository.countByStatus(status);
     }
+
+
+
+
+
+
+
+
+//___________________________________________________________ Conversion ________________________________________________________
 
     // ===== DTO conversion =====
     private MachineDTO convertToDTO(Machine machine) {
@@ -106,6 +135,8 @@ public class MachineService {
                 .updatedAt(machine.getUpdatedAt())
                 .build();
     }
+
+
 
     private Machine convertToEntity(MachineDTO dto) {
         return Machine.builder()

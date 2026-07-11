@@ -1,13 +1,12 @@
+
 import { useState, useEffect, useRef } from "react";
 import { NavLink } from "react-router-dom";
 import { useKeycloak } from "@react-keycloak/web";
-import {
-  FiLogOut, FiMenu, FiX,
-  FiChevronLeft, FiChevronRight,
-} from "react-icons/fi";
+import { FiLogOut, FiMenu, FiX, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
 import "./navigateStyles.css";
 import { NAV_SECTIONS, ROLE_STYLES } from "../data/navigateData";
+
 
 /* ─── Component ─────────────────────────────────────────────────────────────── */
 export const Sidebar = ({ isOpen, setIsOpen, openProfile, setOpenProfile }) => {
@@ -26,12 +25,14 @@ export const Sidebar = ({ isOpen, setIsOpen, openProfile, setOpenProfile }) => {
     return () => document.removeEventListener("mousedown", handler);
   }, [openProfile, setOpenProfile]);
 
+
   // user info
   const raw      = keycloak.tokenParsed?.preferred_username || "User";
   const username = raw.includes("@") ? raw.split("@")[0] : raw;
   const email    = keycloak.tokenParsed?.email || (raw.includes("@") ? raw : null);
   const initial  = username.charAt(0).toUpperCase();
 
+  
   // roles
   const allRoles     = keycloak.tokenParsed?.realm_access?.roles || [];
   const filteredRoles = allRoles.filter(

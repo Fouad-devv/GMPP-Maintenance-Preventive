@@ -12,6 +12,9 @@ import { MACHINE_TYPES, MACHINE_STATUS } from '../../utils/constants';
 import { MachinesToolbar } from './components/MachinesToolbar';
 import { MachineForm } from './components/MachineForm';
 
+
+
+
 const COLUMNS = [
   { key: 'name',     label: 'Nom',          width: '150px' },
   { key: 'type',     label: 'Type',         width: '120px' },
@@ -33,13 +36,20 @@ const COLUMNS = [
   },
 ];
 
+
+
+
 const DEFAULT_FORM = {
   name: '', type: MACHINE_TYPES[0]?.value || '', status: MACHINE_STATUS[0]?.value || 'EN_SERVICE',
   brand: '', model: '', serialNumber: '', yearManufactured: new Date().getFullYear(),
   dateCommissioned: '', location: '', operatingHours: 0,
 };
 
+
+//_______________________________________________________________________________________________
+
 export const Machines = () => {
+
   useDocumentTitle('Machines');
   const navigate   = useNavigate();
   const machineAPI = useMachineAPI();
@@ -54,7 +64,13 @@ export const Machines = () => {
   const [editingMachine, setEditingMachine] = useState(null);
   const [formData, setFormData]           = useState(DEFAULT_FORM);
 
-  useEffect(() => { loadMachines(); }, [filterStatus]);
+
+  useEffect(() => {
+    loadMachines(); 
+  }, [filterStatus]);
+
+
+  //______________________________________ functions _____________________________________________________
 
   const loadMachines = async () => {
     try {
@@ -76,8 +92,15 @@ export const Machines = () => {
     }
   };
 
+
+
   const handleSearch = async () => {
-    if (!searchTerm) { loadMachines(); return; }
+
+    if (!searchTerm) {
+      loadMachines(); 
+      return; 
+    }
+
     try {
       setLoading(true);
       const response = await machineAPI.searchMachines(searchTerm);
@@ -87,7 +110,11 @@ export const Machines = () => {
     } finally {
       setLoading(false);
     }
+
   };
+
+
+
 
   const handleOpenModal = (machine = null) => {
     if (machine) {
@@ -106,6 +133,8 @@ export const Machines = () => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: name === 'operatingHours' ? parseInt(value) || 0 : value }));
   };
+
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -128,6 +157,8 @@ export const Machines = () => {
     }
   };
 
+
+
   const handleDelete = async (machine) => {
     if (!window.confirm(`Êtes-vous sûr de vouloir supprimer ${machine.name} ?`)) return;
     try {
@@ -142,8 +173,14 @@ export const Machines = () => {
     }
   };
 
+
+
+//___________________________________________________
+
   return (
     <div className="p-4 md:p-6 mt-15 md:mt-0">
+
+      {/* Header */}
       <div className="mb-6 flex items-start justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold text-gray-900">Gestion des Machines</h1>
@@ -161,15 +198,22 @@ export const Machines = () => {
       {success && <Alert type="success" message={success} onClose={() => setSuccess(null)} duration={3000} />}
       <LoadingOverlay visible={loading} />
 
-      <MachinesToolbar searchTerm={searchTerm} onSearchChange={(e) => setSearchTerm(e.target.value)} filterStatus={filterStatus} onFilterStatusChange={(e) => setFilterStatus(e.target.value)} onSearch={handleSearch} onNew={() => handleOpenModal()} />
 
+      {/* Toolbar for searching and filtering machines */}
+      <MachinesToolbar searchTerm={searchTerm} onSearchChange={(e) => setSearchTerm(e.target.value)} filterStatus={filterStatus} onFilterStatusChange={(e) => setFilterStatus(e.target.value)} onSearch={handleSearch} onNew={() => handleOpenModal()} />
+      
+
+      {/* Table displaying machines */}
       <Card>
         <Table columns={COLUMNS} data={machines} onEdit={handleOpenModal} onDelete={handleDelete} onRowClick={(m) => navigate(`/machines/${m.id}`)} loading={loading} />
       </Card>
 
+
+      {/* Modal for creating/editing a machine */}
       <Modal isOpen={isModalOpen} onClose={handleCloseModal} title={editingMachine ? 'Éditer Machine' : 'Nouvelle Machine'} size="lg">
         <MachineForm formData={formData} editingMachine={editingMachine} onChange={handleInputChange} onSubmit={handleSubmit} onCancel={handleCloseModal} />
       </Modal>
+
     </div>
   );
 };
